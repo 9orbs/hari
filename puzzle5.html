@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff1f6, #fef6e4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Inter, sans-serif;
+}
+
+/* Polaroid Card */
+.polaroid {
+  width: 340px;
+  background: #fff;
+  padding: 16px 16px 34px;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(255, 170, 200, 0.35);
+  transform: rotate(-2deg);
+  position: relative;
+  z-index: 5;
+}
+
+/* Image wrapper */
+.photo {
+  width: 100%;
+  height: 320px;
+  background: url("5.jpeg") center/cover no-repeat;
+  border-radius: 4px;
+  position: relative; /* IMPORTANT */
+}
+
+/* 🔐 Invisible hotspot */
+.hotspot {
+  position: absolute;
+      top: 13%;
+    left: 29%;
+    width: 23px;
+    height: 30px;
+  cursor: pointer;
+  background: rgba(255,0,0,0); /* keep transparent */
+}
+/* .hotspot {
+  background: rgba(255, 0, 0, 0.3);
+} */
+
+
+/* Caption */
+.caption {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #6b3e4a;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+}
+
+/* Floating elements */
+.float {
+  position: absolute;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="polaroid">
+
+  <div class="photo">
+    <!-- ONLY THIS AREA IS CLICKABLE -->
+    <div class="hotspot" onclick="goNext()"></div>
+  </div>
+
+  <div class="caption">
+    The answer isn’t seen but heard—look where whispers find their home.”
+    <br>
+  </div>
+
+</div>
+
+<script>
+function goNext() {
+  window.location.href = "puzzle6.html";
+}
+
+/* Floating elements */
+const elements = ["💚", "🖤", "💐", "🐇", "🌸"];
+
+function createFloat() {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.textContent = elements[Math.floor(Math.random() * elements.length)];
+
+  el.style.fontSize = Math.random() * 25 + 25 + "px";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = Math.random() * 5 + 6 + "s";
+
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 12000);
+}
+
+setInterval(createFloat, 450);
+</script>
+
+</body>
+</html>

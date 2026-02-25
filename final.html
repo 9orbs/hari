@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Princess! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ffdde1;
+            --pink-dark: #ee9ca7;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --accent: #d81b60;
+            --string-color: #fdf2f4;
+            --cake-color: #fce4ec;
+            --frosting-color: #f06292;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--pink-light), var(--pink-dark));
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+            color: #4a4a4a;
+            min-height: 100vh;
+        }
+
+        /* --- Hanging Garland & Photos --- */
+        .garland-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 350px;
+            pointer-events: none;
+            z-index: 5;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 5%;
+            box-sizing: border-box;
+        }
+
+        .garland-string {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .garland-flowers {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .flower-node {
+            font-size: 24px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        .hanging-thread {
+            position: relative;
+            width: 2px;
+            background: var(--string-color);
+            height: 120px;
+            transform-origin: top center;
+            animation: sway 4s ease-in-out infinite alternate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: auto;
+        }
+
+        .hanging-thread::before {
+            content: '🌸';
+            position: absolute;
+            top: -5px;
+            font-size: 18px;
+        }
+
+        .hanging-thread:nth-child(2) { height: 160px; animation-delay: -1s; }
+        .hanging-thread:nth-child(3) { height: 110px; animation-delay: -2s; }
+        .hanging-thread:nth-child(4) { height: 140px; animation-delay: -0.5s; }
+        .hanging-thread:nth-child(5) { height: 100px; animation-delay: -1.5s; }
+
+        @keyframes sway {
+            from { transform: rotate(-3deg); }
+            to { transform: rotate(3deg); }
+        }
+
+        .polaroid-frame {
+            position: absolute;
+            bottom: -150px;
+            width: 120px;
+            padding: 10px 10px 15px 10px;
+            background: white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .polaroid-frame:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 50;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: #fdf2f4;
+        }
+
+        .polaroid-frame .caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 14px;
+            margin-top: 8px;
+            color: var(--accent);
+        }
+
+        /* --- Surprise Box Styles --- */
+        .surprise-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            perspective: 1000px;
+            display: none;
+        }
+
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: #d81b60;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #f06292;
+        }
+
+        .box-lid {
+            position: absolute;
+            top: 40px;
+            width: 110%;
+            left: -5%;
+            height: 30px;
+            background: #ad1457;
+            border-radius: 3px;
+            z-index: 4;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+            transform-origin: bottom;
+        }
+
+        .box-lid::after {
+            content: '🎀';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+        }
+
+        .surprise-wrapper.open .box-lid {
+            transform: translateY(-100px) rotateX(110deg);
+            opacity: 0;
+        }
+
+        /* --- Birthday Cake Styles --- */
+        .cake-container {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: 120px;
+            z-index: 1;
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s;
+        }
+
+        .surprise-wrapper.open .cake-container {
+            transform: translateX(-50%) translateY(-120px);
+            opacity: 1;
+        }
+
+        .cake-tier {
+            background: var(--cake-color);
+            border-radius: 10px 10px 0 0;
+            margin: 0 auto;
+            position: relative;
+            border-bottom: 4px solid var(--frosting-color);
+        }
+
+        .tier-bottom { width: 120px; height: 40px; }
+        .tier-middle { width: 90px; height: 35px; }
+        .tier-top { width: 60px; height: 30px; }
+
+        .candle {
+            width: 8px;
+            height: 25px;
+            background: linear-gradient(to right, #fff, #f06292);
+            margin: 0 auto;
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: #ffa726;
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            box-shadow: 0 0 10px #ff9800, 0 0 20px #ffeb3b;
+            animation: flicker 0.1s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+        }
+
+        .flame.off {
+            display: none;
+        }
+
+        /* --- Pop-up Images Animations --- */
+        .pop-photo {
+            position: fixed;
+            top: 25%;
+            left: 50%;
+            width: 150px;
+            height: 180px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: auto; /* Enable interaction */
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .pop-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .pop-photo .caption {
+            font-family: 'Dancing Script', cursive;
+            margin-top: 10px;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        @keyframes pop-to-left-corner {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(-48vw, 38vh) scale(1) rotate(-8deg); opacity: 1; }
+        }
+
+        @keyframes pop-to-right-corner {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(28vw, 38vh) scale(1) rotate(8deg); opacity: 1; }
+        }
+
+        .animate-left {
+            animation: pop-to-left-corner 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .animate-right {
+            animation: pop-to-right-corner 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .blown-message {
+            display: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        /* --- Layout --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 280px 20px 50px 20px;
+        }
+
+        .hero-card {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #d81b60;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ad1457;
+            font-weight: 600;
+        }
+
+        .body-text {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #d81b60, #ad1457);
+            color: white;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(216, 27, 96, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn:hover { 
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(216, 27, 96, 0.4);
+        }
+
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .hanging-thread:nth-child(even) { display: none; }
+            .container { padding-top: 240px; }
+            .pop-photo { width: 120px; height: 150px; }
+            @keyframes pop-to-left-corner {
+                100% { transform: translate(-45vw, 38vh) scale(0.9) rotate(-8deg); opacity: 1; }
+            }
+            @keyframes pop-to-right-corner {
+                100% { transform: translate(15vw, 38vh) scale(0.9) rotate(8deg); opacity: 1; }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pop-up Photo Templates -->
+    <div id="popPhotoLeft" class="pop-photo">
+        <img src="8.jpeg" alt="Beautiful Moment" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Beauty'">
+    </div>
+    <div id="popPhotoRight" class="pop-photo">
+        <img src="9.jpeg" alt="Joyful Moment" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Joy'">
+    </div>
+
+    <!-- Garland -->
+    <div class="garland-container">
+        <div class="garland-string"></div>
+        <div class="garland-flowers">
+            <span class="flower-node">🌸</span>
+            <span class="flower-node">🌺</span>
+            <span class="flower-node">🌼</span>
+            <span class="flower-node">🌸</span>
+            <span class="flower-node">🌺</span>
+            <span class="flower-node">🌼</span>
+            <span class="flower-node">🌸</span>
+        </div>
+
+        <div class="hanging-thread">
+            <div class="polaroid-frame">
+                <img src="10.jpeg" alt="Memory" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Us'">
+            </div>
+        </div>
+        <div class="hanging-thread">
+            <div class="polaroid-frame">
+                <img src="11.jpeg" alt="Memory" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Sweet'">
+            </div>
+        </div>
+        <div class="hanging-thread">
+            <div class="polaroid-frame">
+                <img src="12.jpeg" alt="Memory" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Cake'">
+            </div>
+        </div>
+        <div class="hanging-thread">
+            <div class="polaroid-frame">
+                <img src="13.jpeg" alt="Memory" onerror="this.src='https://placehold.co/400x400/ffe/d81b60?text=Joy'">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero-card">
+            <p class="subtitle">To My Favorite Human</p>
+            <h1>Happy Birthday!</h1>
+            
+            <button class="btn" id="surpriseBtn" onclick="openSurprise()">Click for a Surprise 💖</button>
+
+            <!-- The Surprise Box -->
+            <div class="surprise-wrapper" id="surpriseBox">
+                <div class="box-lid"></div>
+                <div class="gift-box"></div>
+                <div class="cake-container">
+                    <div class="candle">
+                        <div class="flame" id="flame" onclick="blowCandle()"></div>
+                    </div>
+                    <div class="cake-tier tier-top"></div>
+                    <div class="cake-tier tier-middle"></div>
+                    <div class="cake-tier tier-bottom"></div>
+                </div>
+            </div>
+
+            <div id="blownMessage" class="blown-message">
+                <small style="font-size: 1.1rem; display: block; margin-top: 10px; font-family: Montserrat; font-style: italic;">
+                    Happy birthday sarannn , nalla nerthula porandhuruka arumaiyana naal sarannn . Wishing you a great year an ahead. I hope this will be your best birthday 🎂. Edho ennala muduncha effort potturuken.<br>
+<p>-By selfish 😉
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Open the box and show the cake
+        function openSurprise() {
+            const btn = document.getElementById('surpriseBtn');
+            const wrapper = document.getElementById('surpriseBox');
+            
+            btn.style.display = 'none';
+            wrapper.style.display = 'block';
+            
+            setTimeout(() => {
+                wrapper.classList.add('open');
+                confettiBurst();
+            }, 50);
+        }
+
+        // Blowing out the candle logic
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const message = document.getElementById('blownMessage');
+            const photoLeft = document.getElementById('popPhotoLeft');
+            const photoRight = document.getElementById('popPhotoRight');
+            
+            flame.classList.add('off');
+            
+            // Sequence for popping images to the corners
+            setTimeout(() => {
+                photoLeft.classList.add('animate-left');
+            }, 300);
+
+            setTimeout(() => {
+                photoRight.classList.add('animate-right');
+            }, 700);
+
+            // Show message and more confetti
+            setTimeout(() => {
+                message.style.display = 'block';
+                confettiBurst(100);
+                message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1200);
+        }
+
+        // Create Floating Decorations
+        function createDecoration(isConfetti = false) {
+            const icons = ['🌸', '💖', '✨', '🎈', '🍰', '🍭', '🎀', '💎'];
+            const el = document.createElement('div');
+            el.className = 'decoration';
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            const startX = Math.random() * 100;
+            el.style.left = startX + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            const duration = isConfetti ? (Math.random() * 2 + 1.5) : (Math.random() * 4 + 4);
+            el.style.animation = `float ${duration}s linear forwards`;
+            
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+
+        setInterval(() => createDecoration(false), 800);
+
+        function confettiBurst(count = 50) {
+            for(let i=0; i<count; i++) {
+                setTimeout(() => createDecoration(true), i * 20);
+            }
+        }
+
+        // Interactive effect for all polaroids (hanging and popped up)
+        document.querySelectorAll('.polaroid-frame, .pop-photo').forEach(frame => {
+            frame.addEventListener('click', () => {
+                const currentTransform = frame.style.transform;
+                // Only scale if not already focused
+                if (!frame.classList.contains('focused')) {
+                    frame.classList.add('focused');
+                    frame.style.transform = 'scale(1.5) translate(0, 0) rotate(0deg)';
+                    frame.style.zIndex = '2000';
+                    frame.style.left = '50%';
+                    frame.style.top = '50%';
+                    frame.style.position = 'fixed';
+                    
+                    setTimeout(() => {
+                        frame.style.transform = '';
+                        frame.style.zIndex = '';
+                        frame.style.left = '';
+                        frame.style.top = '';
+                        frame.style.position = '';
+                        frame.classList.remove('focused');
+                    }, 2500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>This is not a website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+<video autoplay muted loop playsinline class="video-bg">
+  <source src="ab.mp4" type="video/mp4">
+</video>
+
+  <!-- Background layers -->
+  <div class="moon-bg"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <!-- Decorative -->
+  <div class="hearts"></div>
+
+  <!-- Balloons -->
+  <div class="balloons"></div>
+
+  <!-- Music -->
+  <audio id="birthdaySong" src="happy-birthday.mp3" preload="auto"></audio>
+
+  <!-- Content -->
+  <main class="content romantic-box">
+
+    <!-- Heading (hidden until click) -->
+    <h1 id="typeHeading"
+        data-text="Heyyy Sarannnn!!!!! 🌙
+Happy 19!!! ✨">
+    </h1>
+
+    <!-- Body text (hidden until click) -->
+    <div class="body-text" id="typeBody"
+         data-text="
+I just have a small surprise for you.
+
+This is not just a website.
+It’s a quiet little space that holds:
+
+memories that matter to you
+the story behind this picture
+and the long, beautiful way you walked to 19
+
+This site isn’t meant to be rushed.
+It isn’t meant to be obvious.
+
+It has hidden details scattered all around—
+on every page you visit,
+in places you might not expect.
+
+So before you begin, just know:
+
+not everything is meant to be seen immediately
+some things reveal themselves only if you slow down
+curiosity will always be rewarded here
+
+Take your time.
+Explore carefully.
+And enjoy the journey 💫
+">
+    </div>
+
+    <!-- Button -->
+    <button id="celebrateBtn" class="celebrate-btn">
+      Click Here 🎉
+    </button>
+      <button id="beginBtn">Begin</button>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
